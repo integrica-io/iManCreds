@@ -15,6 +15,7 @@ import (
 
 const appName string = "cloudimanage.com"
 
+// Credentials holds the authentication details required for cloudimanage.com.
 type Credentials struct {
 	CustomerNo 		string	`json:"cn"`
 	ClientID 		string	`json:"ci"`	
@@ -24,6 +25,8 @@ type Credentials struct {
 	Password		string	`json:"p"`
 }
 
+// GetCredentials retrieves, decodes, and unmarshals the stored credentials
+// for the given username from the system keyring.
 func GetCredentials(username string)(Credentials, error){
 	var creds Credentials
 	encoded, err := keyring.Get(appName, username)
@@ -41,6 +44,9 @@ func GetCredentials(username string)(Credentials, error){
     return creds, nil
 }
 
+
+// SetCredentials interactively prompts the user for credential fields,
+// validates the input, and saves the encoded credentials to the system keyring.
 func SetCredentials()error{
 	var creds Credentials
 

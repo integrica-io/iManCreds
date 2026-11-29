@@ -4,7 +4,7 @@ import (
 	"fmt"
 	"log/slog"
 	"os"
-	"iManCred/creds"
+	"github.com/integrica-io/iManCreds/creds"
 )
 
 func main(){
