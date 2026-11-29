@@ -1,4 +1,4 @@
-module iManCred
+module github.com/integrica-io/iManCred
 
 go 1.27.4
 
